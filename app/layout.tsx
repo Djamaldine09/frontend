@@ -12,6 +12,7 @@ const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 export const metadata: Metadata = {
   title: 'Exam Mada',
   description: 'Plateforme de gestion des examens nationaux de Madagascar',
+  other: { 'google-adsense-account': 'ca-pub-8093216647848959' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

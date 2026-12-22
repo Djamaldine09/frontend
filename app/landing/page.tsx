@@ -449,6 +449,7 @@ export default function LandingPage() {
           {/* Liens de Navigation */}
           <div style={{ display: 'none', alignItems: 'center', gap: '2.5rem' }}>
             <a href="#features" style={{ color: '#0f172a', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem' }}>Fonctionnalités</a>
+                <a href="/a-propos" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>À propos</a>
             <a href="#stats" style={{ color: '#0f172a', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem' }}>Statistiques</a>
             <a href="/resultats/public" style={{ color: '#0C6478', textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem' }}>Resultats</a>
             <a href="#contact" style={{ color: '#0f172a', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem' }}>Contact</a>
@@ -1084,7 +1085,7 @@ export default function LandingPage() {
               <span>Commencer Gratuitement</span>
               <ChevronRight style={{ width: 20, height: 20 }} />
             </a>
-            <a href="#" style={{
+            <a href="/contact" style={{
               padding: '1.1rem 2.5rem',
               backgroundColor: 'transparent',
               color: '#ffffff',
@@ -1135,14 +1136,14 @@ export default function LandingPage() {
               <h4 style={{ fontWeight: 700, marginBottom: '1.5rem', fontSize: '1.1rem' }}>Support</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
                 <a href="#" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Centre d&lsquo;aide</a>
-                <a href="#" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Contact</a>
+                <a href="/contact" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Contact</a>
                 <a href="#" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>FAQ</a>
               </div>
             </div>
             <div>
               <h4 style={{ fontWeight: 700, marginBottom: '1.5rem', fontSize: '1.1rem' }}>Légal</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-                <a href="#" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Confidentialité</a>
+                <a href="/confidentialite" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Confidentialité</a>
                 <a href="#" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Conditions</a>
               </div>
             </div>
