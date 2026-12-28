@@ -19,8 +19,11 @@ export default function Home() {
   }, [user, isLoading, router]);
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '1rem', minHeight: '100vh' }}>
       <div className="animate-spin" style={{ width: 32, height: 32, border: '3px solid var(--border)', borderTopColor: 'var(--accent)', borderRadius: '50%' }} />
+      <p>Bienvenue sur Exam Mada, plateforme de gestion des examens.</p>
+      <a href="/landing" style={{ color: '#0C6478', textDecoration: 'underline', fontWeight: 600 }}>Accéder à l’accueil public</a>
+      <a href="/guides" style={{ color: '#0C6478', textDecoration: 'underline' }}>Lire les guides pratiques</a>
     </div>
   );
 }

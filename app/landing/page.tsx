@@ -449,8 +449,8 @@ export default function LandingPage() {
           {/* Liens de Navigation */}
           <div style={{ display: 'none', alignItems: 'center', gap: '2.5rem' }}>
             <a href="#features" style={{ color: '#0f172a', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem' }}>Fonctionnalités</a>
-                <a href="/a-propos" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>À propos</a>
-            <a href="#stats" style={{ color: '#0f172a', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem' }}>Statistiques</a>
+            <a href="/a-propos" style={{ color: '#0f172a', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem' }}>À propos</a>
+            <a href="#stats" style={{ color: '#0f172a', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem' }}>Services</a>
             <a href="/resultats/public" style={{ color: '#0C6478', textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem' }}>Resultats</a>
             <a href="#contact" style={{ color: '#0f172a', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem' }}>Contact</a>
           </div>
@@ -617,6 +617,7 @@ export default function LandingPage() {
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Tableau de bord</h3>
+                    <span style={{ fontSize: '0.75rem', color: '#475569', fontWeight: 600 }}>Données fictives · démonstration</span>
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
@@ -802,10 +803,10 @@ export default function LandingPage() {
       }}>
         <div style={{ maxWidth: '80rem', margin: '0 auto' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '2rem' }}>
-            {[{ icon: Users, target: 50, suffix: 'K+', label: 'Candidats Inscrits' },
-              { icon: FileText, target: 500, suffix: '+', label: 'Examens Organisés' },
-              { icon: Award, target: 98, suffix: '%', label: 'Taux de Réussite' },
-              { icon: TrendingUp, target: 24, suffix: '/7', label: 'Support Disponible' }
+            {[{ icon: Users, title: 'Inscription', label: 'Préparer et suivre son dossier' },
+              { icon: FileText, title: 'Convocation', label: 'Retrouver les documents disponibles' },
+              { icon: Award, title: 'Résultats', label: 'Consulter les résultats publiés' },
+              { icon: Shield, title: 'Confidentialité', label: 'Protéger ses informations personnelles' }
             ].map((stat, i) => (
               <div key={i} className="stat-card" style={{ 
                 textAlign: 'center', 
@@ -826,12 +827,7 @@ export default function LandingPage() {
                 }}>
                   <stat.icon style={{ width: 32, height: 32, color: '#0C6478' }} />
                 </div>
-                <p
-                  className="counter-number"
-                  data-target={stat.target}
-                  data-suffix={stat.suffix}
-                  style={{ fontSize: '2.5rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.25rem', letterSpacing: '-0.03em' }}
-                >0{stat.suffix}</p>
+                <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.5rem' }}>{stat.title}</h2>
                 <p style={{ color: '#475569', fontWeight: 500 }}>{stat.label}</p>
               </div>
             ))}
@@ -977,6 +973,26 @@ export default function LandingPage() {
                   <ArrowRight style={{ width: 16, height: 16 }} />
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="guides-title" style={{ padding: '4rem 1.5rem', background: 'rgba(248, 250, 252, 0.9)' }}>
+        <div style={{ maxWidth: '80rem', margin: '0 auto' }}>
+          <h2 id="guides-title" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', fontWeight: 800, color: '#0f172a' }}>Préparez votre examen</h2>
+          <p style={{ maxWidth: '44rem', color: '#475569', lineHeight: 1.8, margin: '1rem 0 2rem' }}>Retrouvez des conseils pratiques pour constituer votre dossier, organiser vos révisions, vérifier votre convocation et consulter les résultats. Ces ressources sont accessibles sans compte et ne remplacent pas les consignes officielles de votre établissement.</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
+            {[
+              { href: '/guides#dossier', title: 'Préparer son dossier', body: 'Une liste de vérifications avant de transmettre vos pièces.' },
+              { href: '/guides#revisions', title: 'Organiser ses révisions', body: 'Une méthode à adapter à votre programme et à votre emploi du temps.' },
+              { href: '/guides#convocation', title: 'Le jour de l’examen', body: 'Vérifier le lieu, les horaires et le matériel autorisé.' },
+              { href: '/faq', title: 'Questions fréquentes', body: 'Compte, accès, résultats et aide technique.' }
+            ].map((guide) => (
+              <a key={guide.href} href={guide.href} style={{ border: '1px solid #cbd5e1', borderRadius: 24, background: '#fff', padding: '1.5rem', color: '#0C6478', textDecoration: 'none' }}>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: '0.5rem' }}>{guide.title}</h3>
+                <p style={{ color: '#475569', lineHeight: 1.6 }}>{guide.body}</p>
+              </a>
             ))}
           </div>
         </div>
@@ -1128,23 +1144,21 @@ export default function LandingPage() {
               <h4 style={{ fontWeight: 700, marginBottom: '1.5rem', fontSize: '1.1rem' }}>Produit</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
                 <a href="#features" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Fonctionnalités</a>
-                <a href="#" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Tarifs</a>
-                <a href="#" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Documentation</a>
+                <a href="/a-propos" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>À propos</a>
+                <a href="/guides" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Guides pratiques</a>
               </div>
             </div>
             <div>
               <h4 style={{ fontWeight: 700, marginBottom: '1.5rem', fontSize: '1.1rem' }}>Support</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-                <a href="#" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Centre d&lsquo;aide</a>
                 <a href="/contact" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Contact</a>
-                <a href="#" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>FAQ</a>
+                <a href="/faq" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Questions fréquentes</a>
               </div>
             </div>
             <div>
               <h4 style={{ fontWeight: 700, marginBottom: '1.5rem', fontSize: '1.1rem' }}>Légal</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
                 <a href="/confidentialite" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Confidentialité</a>
-                <a href="#" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontSize: '0.9rem' }}>Conditions</a>
               </div>
             </div>
           </div>
