@@ -11,6 +11,8 @@ export default function PublicInfoLayout({ children }: { children: ReactNode }) 
       </main>
       <footer style={{ maxWidth: 860, margin: '2rem auto 0', display: 'flex', flexWrap: 'wrap', gap: '1rem', color: '#0C6478' }}>
         <a href="/a-propos">À propos</a>
+        <a href="/guides">Guides pratiques</a>
+        <a href="/faq">Questions fréquentes</a>
         <a href="/contact">Contact</a>
         <a href="/confidentialite">Confidentialité</a>
       </footer>

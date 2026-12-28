@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://exammada.site/sitemap.xml
